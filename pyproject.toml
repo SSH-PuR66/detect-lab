@@ -1,0 +1,23 @@
+[project]
+name = "detect-lab"
+version = "0.1.0"
+description = "A small, testable detection engine: Sigma-style rules over event logs, mapped to MITRE ATT&CK, with a precision/recall eval harness."
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.1"]
+
+[project.scripts]
+detect-lab = "detect_lab.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

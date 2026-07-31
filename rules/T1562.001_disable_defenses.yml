@@ -1,0 +1,18 @@
+id: T1562.001-impair-defenses
+title: Disable security tooling (Defender / firewall)
+tactic: Defense Evasion
+technique: T1562.001
+severity: high
+detection:
+  any:
+    - field: command_line
+      op: icontains
+      value: "Set-MpPreference -DisableRealtimeMonitoring"
+    - field: command_line
+      op: icontains
+      value: "netsh advfirewall set allprofiles state off"
+    - field: command_line
+      op: regex
+      value: "sc\\s+(stop|config)\\s+(windefend|mpssvc)"
+references:
+  - https://attack.mitre.org/techniques/T1562/001/

@@ -1,0 +1,19 @@
+id: T1071-c2-beacon
+title: Beaconing to known-suspicious C2 port with periodic small requests
+tactic: Command and Control
+technique: T1071
+severity: high
+detection:
+  all:
+    - field: event_type
+      op: eq
+      value: network
+    - field: dest_port
+      op: in
+      value: [4444, 8443, 1337]
+aggregation:
+  group_by: [host, dest_ip]
+  window_seconds: 300
+  threshold: 4
+references:
+  - https://attack.mitre.org/techniques/T1071/

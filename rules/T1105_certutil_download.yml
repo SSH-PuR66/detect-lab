@@ -1,0 +1,15 @@
+id: T1105-certutil-download
+title: Ingress tool transfer via certutil
+tactic: Command and Control
+technique: T1105
+severity: high
+detection:
+  all:
+    - field: process
+      op: eq
+      value: certutil.exe
+    - field: command_line
+      op: icontains
+      value: urlcache
+references:
+  - https://attack.mitre.org/techniques/T1105/

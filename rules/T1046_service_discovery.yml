@@ -1,0 +1,19 @@
+id: T1046-network-service-discovery
+title: Network service discovery (port scan tooling)
+tactic: Discovery
+technique: T1046
+severity: medium
+detection:
+  any:
+    # scanner tooling by name
+    - field: process
+      op: in
+      value: ["nmap.exe", "masscan.exe"]
+    # unambiguous scan syntax: SYN/version/ping scans, or a port RANGE/LIST
+    # (e.g. "-p 1-1024"). A bare "-p 8080" is a service bind, not a scan — so it
+    # is deliberately NOT matched. See docs/CRITIQUE.md, v0.1 finding #1.
+    - field: command_line
+      op: regex
+      value: "(-sS|-sV|-sn|portscan|-p\\s*\\d+[-,]\\d)"
+references:
+  - https://attack.mitre.org/techniques/T1046/

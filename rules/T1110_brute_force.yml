@@ -1,0 +1,19 @@
+id: T1110-brute-force
+title: Multiple failed logons per account (brute force)
+tactic: Credential Access
+technique: T1110
+severity: medium
+detection:
+  all:
+    - field: event_type
+      op: eq
+      value: logon
+    - field: logon_result
+      op: eq
+      value: failure
+aggregation:
+  group_by: [user, host]
+  window_seconds: 120
+  threshold: 5
+references:
+  - https://attack.mitre.org/techniques/T1110/
