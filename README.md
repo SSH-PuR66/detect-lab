@@ -1,5 +1,9 @@
 # Detect Lab
 
+**Created and maintained by [Sergio Rodriguez (SSH-PuR66)](https://github.com/SSH-PuR66).**
+
+**A detection is a claim about an event. Test the claim.** Start with [rules](rules/), follow them into [the engine](src/), and compare [labeled evaluation inputs](eval/) with [the critique log](docs/CRITIQUE.md). The reported metrics belong to the bundled corpus.
+
 **A small, testable detection engine: Sigma-style rules over event logs, mapped to MITRE ATT&CK, with a precision/recall eval harness.**
 
 **v0.2** — six ATT&CK-mapped detection rules (stateless signatures + stateful
